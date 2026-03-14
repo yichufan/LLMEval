@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+
+# Learn more about building a configuration: https://promptfoo.dev/docs/configuration/guide
+
+description: "Enterprise KB QA eval"
+
+prompts:
+  - file://prompts/qa_prompt1.txt
+  - file://prompts/qa_prompt2.txt
+  
+providers:
+  - id: openai:chat:qwen-plus
+    config:
+      apiBaseUrl: https://dashscope.aliyuncs.com/compatible-mode/v1
+      apiKey: sk-747fa846f3a641eb8e323f22ddef56c7
+
+defaultTest:
+  options:
+    provider:
+      id: openai:chat:qwen-max
+      config:
+        apiBaseUrl: https://dashscope.aliyuncs.com/compatible-mode/v1
+        apiKey: sk-747fa846f3a641eb8e323f22ddef56c7
+  assert:
+      - type: context-faithfulness
+        threshold: 0.75
+
+tests: file://tests/kb_qa.yaml
+
